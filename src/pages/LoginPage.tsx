@@ -47,7 +47,7 @@ export default function LoginPage() {
 
   const loginAsAdmin = async () => {
     // We pass the known password from seed data
-    await login('admin@bookhub.com', 'admin');
+    await login('admin@bookhub.com', 'Admin123');
     navigate('/admin');
   };
 

@@ -38,7 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           email: 'admin@bookhub.com', 
           name: 'Quản trị viên', 
           role: 'admin', 
-          password: 'admin',
+          password: 'Admin123',
           joinedAt: '2024-01-01T00:00:00Z' 
         },
         { 
@@ -51,6 +51,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       ];
       localStorage.setItem('bookhub_users_pool', JSON.stringify(initialUsers));
+    } else {
+      // Force update admin password to Admin123 if it's still 'admin'
+      const parsedPool: User[] = JSON.parse(usersPool);
+      const adminIndex = parsedPool.findIndex(u => u.email === 'admin@bookhub.com' && u.password === 'admin');
+      if (adminIndex !== -1) {
+        parsedPool[adminIndex].password = 'Admin123';
+        localStorage.setItem('bookhub_users_pool', JSON.stringify(parsedPool));
+      }
     }
 
     // Initialize orders pool if not exists
